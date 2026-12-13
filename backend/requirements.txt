@@ -1,0 +1,21 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.15.0
+email-validator==2.2.0
+SQLAlchemy==2.0.34
+psycopg[binary]==3.2.3
+PyJWT==2.9.0
+bcrypt==4.2.0
+python-multipart==0.0.9
+numpy==2.3.4
+scipy==1.16.3
+httpx==0.28.1
+pytest==8.3.3
+# Optional audio / ML packages for Member 2 & Member 4 integration:
+# scikit-learn>=1.5.0
+# xgboost>=2.1.0
+# joblib>=1.4.0
+# librosa>=0.10.2
+# soundfile>=0.12.1
+# praat-parselmouth>=0.4.3

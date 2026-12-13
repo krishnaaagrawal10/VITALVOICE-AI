@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vitalvoice_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vitalvoice}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vitalvoice_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-vitalvoice_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vitalvoice} -d ${POSTGRES_DB:-vitalvoice_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vitalvoice_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: "VITALVOICE AI"
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-hex-secret-in-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vitalvoice}:${POSTGRES_PASSWORD:-vitalvoice_pass}@postgres:5432/${POSTGRES_DB:-vitalvoice_db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      UPLOAD_DIR: /app/storage/audio
+      REPORTS_DIR: /app/storage/reports
+      ML_MODELS_DIR: /app/app/ml_models
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+
+volumes:
+  postgres_data:
+  backend_storage:

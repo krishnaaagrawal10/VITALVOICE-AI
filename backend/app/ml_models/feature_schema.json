@@ -1,0 +1,29 @@
+{
+  "version": "uci-174-contract-v1.0",
+  "compatible_tasks": ["sustained_vowel"],
+  "classifier_features": [
+    "pitch_mean",
+    "pitch_min",
+    "pitch_max",
+    "jitter",
+    "shimmer",
+    "hnr"
+  ],
+  "regressor_features": [
+    "pitch_mean",
+    "pitch_min",
+    "pitch_max",
+    "jitter",
+    "shimmer",
+    "hnr"
+  ],
+  "units": {
+    "pitch_mean": "Hz",
+    "pitch_min": "Hz",
+    "pitch_max": "Hz",
+    "jitter": "%",
+    "shimmer": "%",
+    "hnr": "dB"
+  },
+  "notes": "Member 2: update this schema when exporting parkinsons_classifier.joblib and updrs_regressor.joblib from ml/saved_models/."
+}
